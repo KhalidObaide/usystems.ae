@@ -1,0 +1,345 @@
+{
+  "$meta": {
+    "reviewed": true
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "illustration": "Illustration",
+    "comingSoon": "Coming soon",
+    "seeHowItWorks": "See how it works",
+    "previousModule": "Previous step",
+    "nextModule": "Next step",
+    "close": "Close"
+  },
+  "supportLanguage": {
+    "en": "English",
+    "ar": "Arabic",
+    "ur": "Urdu",
+    "ps": "Pashto",
+    "hi": "Hindi",
+    "ml": "Malayalam",
+    "bn": "Bengali",
+    "fa": "Farsi"
+  },
+  "nav": {
+    "home": "Home",
+    "howItWorks": "How it works",
+    "wholeFlow": "See the whole business flow",
+    "eInvoicing": "E-invoicing",
+    "pricing": "Pricing",
+    "support": "Support",
+    "whoItsFor": "Who it's for",
+    "switch": "Moving from Tally or Excel",
+    "about": "About",
+    "contact": "Contact",
+    "demo": "Book a demo",
+    "startFree": "Start free",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "mainNav": "Main navigation",
+    "modulesMenu": "The eight modules",
+    "breadcrumb": "Breadcrumb"
+  },
+  "modules": {
+    "imports-landed-cost": {
+      "name": "Imports and landed cost",
+      "short": "Know the real cost of every carton."
+    },
+    "stock-batch-expiry": {
+      "name": "Stock, batch and expiry",
+      "short": "Sell the oldest stock first."
+    },
+    "sales-tax-invoices": {
+      "name": "Sales and tax invoices",
+      "short": "Order to tax invoice in one minute."
+    },
+    "van-sales": {
+      "name": "Van sales",
+      "short": "Every van settled every evening."
+    },
+    "credit-cheques": {
+      "name": "Customers, credit and cheques",
+      "short": "See which cheque is due this week."
+    },
+    "accounts-vat": {
+      "name": "Accounts and VAT",
+      "short": "VAT return ready when you need it."
+    },
+    "e-invoicing": {
+      "name": "E-invoicing",
+      "short": "Ready for the UAE e-invoicing rule."
+    },
+    "payroll-staff": {
+      "name": "Payroll and staff",
+      "short": "Salaries and WPS file without the spreadsheet."
+    }
+  },
+  "deadline": {
+    "appoint": "UAE e-invoicing: appoint your provider by {date}.",
+    "starts": "UAE e-invoicing starts {date}.",
+    "daysLeft": "{count, plural, one {# day left} other {# days left}}",
+    "check": "Check if you are ready",
+    "dismiss": "Hide this message"
+  },
+  "offer": {
+    "label": "The offer",
+    "freeSetup": "Free setup",
+    "freeMonths": "{months} months free",
+    "fromPrice": "From {price}/month",
+    "support": "24/7 support in your language"
+  },
+  "cta": {
+    "title": "Start today. Pay nothing for {months} months.",
+    "start": "Start {months} months free",
+    "whatsapp": "Chat on WhatsApp"
+  },
+  "whatsapp": {
+    "default": "Hello, I am interested in the system for my company.",
+    "floating": "Chat with us on WhatsApp",
+    "short": "WhatsApp"
+  },
+  "footer": {
+    "modules": "What it does",
+    "company": "Company",
+    "contact": "Contact us",
+    "phone": "Phone",
+    "email": "Email",
+    "address": "Address",
+    "supportHours": "Support 24 hours, 7 days",
+    "supportLanguages": "We answer in",
+    "legal": "Legal",
+    "privacy": "Privacy policy",
+    "terms": "Website terms",
+    "licence": "Trade licence no.",
+    "rights": "© {year} {brand}. All rights reserved."
+  },
+  "notFound": {
+    "title": "This page is not here",
+    "body": "The link may be old or typed wrong. These pages can help.",
+    "home": "Go to the home page",
+    "pricing": "See prices",
+    "whatsapp": "Ask us on WhatsApp"
+  },
+  "meta": {
+    "siteDescription": "One system for UAE foodstuff and FMCG distributors: stock with batch and expiry, van sales, cheques, VAT and e-invoicing. Free setup, {months} months free."
+  },
+  "pricing": {
+    "tiers": {
+      "distributor": "Distributor",
+      "wholesale": "Wholesale",
+      "enterprise": "Enterprise"
+    },
+    "perMonth": "a month",
+    "exVat": "Excludes {vat}% VAT",
+    "contactUs": "Contact us",
+    "custom": "Custom",
+    "mostPopular": "Most popular",
+    "invoicesUpTo": "Up to {count} tax invoices a month",
+    "invoicesAbove": "More than {count} tax invoices a month",
+    "users": "{count, plural, one {# user} other {# users}}",
+    "warehouses": "{count, plural, one {# warehouse} other {# warehouses}}",
+    "vans": "{count, plural, =0 {No vans} one {# van} other {# vans}}",
+    "customLimits": "Users, warehouses and vans to fit you",
+    "includes": "Includes",
+    "everythingIn": "Everything in {tier}, plus",
+    "extras": {
+      "marginByBrand": "Margin by brand",
+      "multiCompany": "More than one company",
+      "prioritySupport": "Priority support line",
+      "customWorkflows": "Custom workflows",
+      "integrations": "Connections to your other systems"
+    },
+    "startFree": "Start {months} months free",
+    "talkToUs": "Talk to us on WhatsApp",
+    "table": {
+      "limits": "Limits",
+      "modules": "What it does",
+      "extras": "Extras",
+      "invoices": "Tax invoices a month",
+      "users": "Users",
+      "warehouses": "Warehouses",
+      "vans": "Vans",
+      "upTo": "Up to {count}",
+      "above": "Above {count}",
+      "included": "Included",
+      "notIncluded": "Not included"
+    }
+  },
+  "glossary": {
+    "taxInvoice": {
+      "term": "tax invoice",
+      "def": "The VAT invoice you give a customer."
+    },
+    "trn": {
+      "term": "TRN",
+      "def": "Tax Registration Number."
+    },
+    "vatReturn": {
+      "term": "VAT return",
+      "def": "The VAT report you file with the FTA."
+    },
+    "fta": {
+      "term": "FTA",
+      "def": "Federal Tax Authority."
+    },
+    "eInvoicing": {
+      "term": "e-invoicing",
+      "def": "Invoices sent digitally through an approved provider, not PDF or paper."
+    },
+    "asp": {
+      "term": "Accredited Service Provider",
+      "def": "The approved company that carries your e-invoices to your customer and the tax authority."
+    },
+    "lpo": {
+      "term": "LPO",
+      "def": "Local Purchase Order, the customer's order to you."
+    },
+    "deliveryNote": {
+      "term": "delivery note",
+      "def": "The paper signed when goods are delivered."
+    },
+    "landedCost": {
+      "term": "landed cost",
+      "def": "Purchase price plus freight, duty, clearing and other charges."
+    },
+    "batchExpiry": {
+      "term": "batch and expiry",
+      "def": "The lot number and the date the goods expire."
+    },
+    "vanSales": {
+      "term": "van sales",
+      "def": "Selling and invoicing from the delivery van."
+    },
+    "loadSheet": {
+      "term": "load sheet",
+      "def": "What went on the van in the morning."
+    },
+    "settlement": {
+      "term": "settlement",
+      "def": "What came back on the van in the evening, with the cash and cheques."
+    },
+    "creditLimit": {
+      "term": "credit limit",
+      "def": "The most a customer may owe you."
+    },
+    "creditDays": {
+      "term": "credit days",
+      "def": "How long a customer has to pay."
+    },
+    "outstanding": {
+      "term": "outstanding",
+      "def": "Money customers owe you."
+    },
+    "ageing": {
+      "term": "ageing",
+      "def": "How old each unpaid amount is."
+    },
+    "pdc": {
+      "term": "PDC",
+      "def": "Post-dated cheque."
+    },
+    "soa": {
+      "term": "statement of account",
+      "def": "The list of a customer's invoices and payments."
+    },
+    "wps": {
+      "term": "WPS",
+      "def": "Wage Protection System, the salary file your bank needs."
+    },
+    "gratuity": {
+      "term": "gratuity",
+      "def": "End-of-service payment to an employee."
+    }
+  },
+  "forms": {
+    "required": "Required",
+    "optional": "optional",
+    "labels": {
+      "name": "Your name",
+      "company": "Company name",
+      "mobile": "Mobile number",
+      "mobileHint": "UAE numbers like 050 123 4567 are fine. Other countries: start with + and the country code.",
+      "email": "Email",
+      "emirate": "Emirate",
+      "invoices": "Tax invoices a month",
+      "system": "What you use today",
+      "language": "Language we should speak",
+      "day": "Preferred day",
+      "time": "Preferred time",
+      "mode": "In person or online",
+      "contact": "Mobile or email",
+      "message": "Your message",
+      "consent": "I agree that you contact me about my request. See the <link>privacy policy</link>."
+    },
+    "placeholders": {
+      "mobile": "050 123 4567",
+      "choose": "Choose"
+    },
+    "options": {
+      "emirate": {
+        "dubai": "Dubai",
+        "sharjah": "Sharjah",
+        "ajman": "Ajman",
+        "abuDhabi": "Abu Dhabi",
+        "rasAlKhaimah": "Ras Al Khaimah",
+        "ummAlQuwain": "Umm Al Quwain",
+        "fujairah": "Fujairah"
+      },
+      "invoices": {
+        "upTo100": "Up to 100",
+        "upTo500": "100 to 500",
+        "upTo1500": "500 to 1,500",
+        "more": "More than 1,500"
+      },
+      "system": {
+        "tally": "Tally",
+        "excel": "Excel",
+        "other": "Other software",
+        "none": "Nothing yet"
+      },
+      "time": {
+        "morning": "Morning",
+        "afternoon": "Afternoon",
+        "evening": "Evening"
+      },
+      "mode": {
+        "inPerson": "In person at my office",
+        "online": "Online video call"
+      }
+    },
+    "errors": {
+      "required": "Please fill this in.",
+      "name": "Please write your name.",
+      "company": "Please write your company name.",
+      "mobile": "Please check the number. For the UAE: 050 123 4567.",
+      "email": "Please check the email address.",
+      "contact": "Please write a mobile number or an email address.",
+      "message": "Please write a short message.",
+      "consent": "Please tick the box so we can contact you.",
+      "choose": "Please choose one.",
+      "spam": "Please try again.",
+      "rateLimit": "Too many tries from this connection. Please wait an hour, or message us on WhatsApp.",
+      "server": "Something went wrong on our side. Please message us on WhatsApp."
+    },
+    "submit": {
+      "trial": "Start {months} months free",
+      "demo": "Book my demo",
+      "contact": "Send message",
+      "readiness": "Send me the checklist"
+    },
+    "sending": "Sending…",
+    "noscript": "This form needs JavaScript. You can reach us on WhatsApp instead."
+  },
+  "legal": {
+    "draft": "Draft, pending legal review.",
+    "updated": "Last updated {date}."
+  },
+  "consent": {
+    "text": "We use analytics cookies to see which pages help visitors. Nothing is sent until you accept.",
+    "accept": "Accept",
+    "reject": "No, thanks",
+    "privacy": "Privacy policy",
+    "settings": "Cookie settings"
+  }
+}

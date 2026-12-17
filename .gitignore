@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+!.env.example
+
+# Playwright
+/test-results/
+/playwright-report/
+/.lighthouseci/
+
+# Local working material (not part of the site)
+/brag-output/
+/screenshots/
+/composition_*.mp4

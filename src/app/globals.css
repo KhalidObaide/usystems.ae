@@ -1,26 +1,318 @@
 @import "tailwindcss";
 
+/*
+ * Self-hosted fonts (see src/lib/fonts.ts). Fallbacks are metric-matched to avoid layout shift.
+ * The Arabic files are subset to standard Arabic letters, marks and punctuation
+ * (about 12 KB each); `scripts/subset-arabic.sh` rebuilds them if new characters are needed.
+ */
+/* Archivo is only used for headlines: one static instance, ExtraBold at 72% width (14 KB). */
+@font-face {
+  font-family: "Archivo";
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 72%;
+  font-display: swap;
+  src: url("/fonts/archivo-72-800-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans";
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: swap;
+  src: url("/fonts/plex-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/plex-mono-500-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+2000-206F;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-arabic-400-core-v1.woff2") format("woff2");
+  unicode-range: U+0600-0652, U+0654-0656, U+0670, U+066A-066C, U+200C-200F, U+FD3E-FD3F;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/noto-arabic-700-core-v1.woff2") format("woff2");
+  unicode-range: U+0600-0652, U+0654-0656, U+0670, U+066A-066C, U+200C-200F, U+FD3E-FD3F;
+}
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial");
+  ascent-override: 88.96%;
+  descent-override: 21.28%;
+  line-gap-override: 0%;
+  size-adjust: 98.7%;
+}
+@font-face {
+  font-family: "IBM Plex Sans Fallback";
+  src: local("Arial");
+  ascent-override: 101.32%;
+  descent-override: 27.18%;
+  line-gap-override: 0%;
+  size-adjust: 101.17%;
+}
+@font-face {
+  font-family: "Noto Sans Arabic Fallback";
+  src: local("Arial");
+  ascent-override: 113.22%;
+  descent-override: 60.81%;
+  line-gap-override: 0%;
+  size-adjust: 121.35%;
+}
+
+
+/*
+ * Design tokens. The look: a Dubai trading office — paper delivery notes,
+ * ledger rules, kraft cartons, ink stamps. One strong accent (stamp
+ * vermilion) is used only for actions. Light theme only for launch.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --paper: #f6f2e9;
+  --paper-deep: #ece4d3;
+  --card: #fffdf8;
+  --ink: #16202c;
+  --ink-soft: #3f4a59;
+  --ink-muted: #5d6675;
+  --rule: #d8ceb9;
+  --rule-strong: #b9ab8f;
+  --ledger: #c6d4e4;
+  --kraft: #c49a5c;
+  --kraft-deep: #8a6532;
+  --accent: #c2410c;
+  --accent-hover: #9a3412;
+  --accent-ink: #ffffff;
+  --stamp: #1e3a8a;
+  --ok: #166534;
+  --ok-soft: #dcfce7;
+  --warn: #9a5b00;
+  --warn-soft: #fef3c7;
+  --bad: #b91c1c;
+  --bad-soft: #fee2e2;
+  --whatsapp: #25d366;
+  --whatsapp-hover: #1ebe5b;
+  --whatsapp-ink: #05301a;
+  --focus: #1d4ed8;
+
+  --f-archivo: "Archivo", "Archivo Fallback";
+  --f-plex: "IBM Plex Sans", "IBM Plex Sans Fallback";
+  --f-plex-mono: "IBM Plex Mono";
+  --f-noto-arabic: "Noto Sans Arabic";
+
+  /* Per-script font stacks; set per `lang` below. */
+  --ff-display: var(--f-archivo), var(--f-plex), ui-sans-serif, system-ui, sans-serif;
+  --ff-body: var(--f-plex), ui-sans-serif, system-ui, sans-serif;
+  --ff-num: var(--f-plex-mono), ui-monospace, monospace;
+  --display-stretch: 82%;
+  --body-size: 1rem;
+  --body-leading: 1.6;
+  --heading-leading: 1.08;
+}
+
+html[lang="ar"] {
+  /* Noto Sans Arabic covers the Arabic; Latin runs (VAT, AED 549, emails) use Plex. */
+  --ff-display: "Noto Sans Arabic", "IBM Plex Sans", "Noto Sans Arabic Fallback", sans-serif;
+  --ff-body: "Noto Sans Arabic", "IBM Plex Sans", "Noto Sans Arabic Fallback", sans-serif;
+  --display-stretch: 100%;
+  --body-size: 1.0625rem;
+  --body-leading: 1.85;
+  --heading-leading: 1.45;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-paper-deep: var(--paper-deep);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-ledger: var(--ledger);
+  --color-kraft: var(--kraft);
+  --color-kraft-deep: var(--kraft-deep);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-ink: var(--accent-ink);
+  --color-stamp: var(--stamp);
+  --color-ok: var(--ok);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-hover: var(--whatsapp-hover);
+  --color-whatsapp-ink: var(--whatsapp-ink);
+  --color-focus: var(--focus);
+
+  --font-display: var(--ff-display);
+  --font-sans: var(--ff-body);
+  --font-num: var(--ff-num);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    overflow-x: clip;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--ff-body);
+    font-size: var(--body-size);
+    line-height: var(--body-leading);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--ff-display);
+    font-stretch: var(--display-stretch);
+    line-height: var(--heading-leading);
+    text-wrap: balance;
+  }
+
+  /* Noto Sans Arabic is variable and has real bold weights; never let the browser fake one. */
+  html[lang="ar"] :is(h1, h2, h3, h4) {
+    font-synthesis: none;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: var(--kraft);
+    color: var(--ink);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Ledger paper: faint blue rules, like an account book. */
+@utility ledger-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    color-mix(in srgb, var(--ledger) 70%, transparent) 31px,
+    color-mix(in srgb, var(--ledger) 70%, transparent) 32px
+  );
+}
+
+/* Perforated edge, like a cheque leaf or a receipt tear-off. */
+@utility perforated-b {
+  background-image: radial-gradient(circle at 6px 0, var(--paper) 3px, transparent 3.5px);
+  background-size: 12px 6px;
+  background-repeat: repeat-x;
+  background-position: bottom;
+}
+
+/* Arabic text inside an English illustration (the bilingual invoice). */
+@utility font-ar {
+  /* English pages: the device's own Arabic font, so they never download ours. */
+  font-family: "Geeza Pro", "Segoe UI", "Noto Naskh Arabic", "Noto Sans Arabic UI", Arial, sans-serif;
+}
+
+/* Arabic pages already have the Arabic face; use it in illustrations too. */
+html[lang="ar"] .font-ar {
+  font-family: var(--ff-body);
+}
+
+/* Leave room for the fixed bottom bar on phones. */
+@utility pb-bottom-bar {
+  padding-bottom: calc(4.5rem + env(safe-area-inset-bottom));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Set by an inline script before paint when the visitor dismissed the bar. */
+[data-deadline-dismissed] [data-deadline-bar] {
+  display: none;
+}
+
+/*
+ * Page headlines. Latin: condensed and large, like carton stencils.
+ * Arabic: a step smaller with open line height so the dots and marks breathe.
+ */
+@layer components {
+  .headline {
+    font-size: 2.15rem;
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-stretch: 72%;
+  }
+  .headline-lg {
+    font-size: 2.15rem;
+    line-height: 1.04;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    font-stretch: 72%;
+  }
+  @media (width >= 40rem) {
+    .headline {
+      font-size: 3.6rem;
+    }
+    .headline-lg {
+      font-size: 3.9rem;
+    }
+  }
+  @media (width >= 64rem) {
+    .headline {
+      font-size: 3.9rem;
+    }
+    .headline-lg {
+      font-size: 4.4rem;
+    }
+  }
+
+  html[lang="ar"] :is(.headline, .headline-lg) {
+    font-size: 1.95rem;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+  @media (width >= 40rem) {
+    html[lang="ar"] :is(.headline, .headline-lg) {
+      font-size: 2.6rem;
+    }
+  }
+  @media (width >= 64rem) {
+    html[lang="ar"] .headline {
+      font-size: 2.8rem;
+    }
+    html[lang="ar"] .headline-lg {
+      font-size: 3rem;
+    }
+  }
 }

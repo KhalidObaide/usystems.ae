@@ -1,0 +1,65 @@
+const readiness = {
+  reviewed: true,
+  meta: {
+    title: "E-invoicing readiness check: are you ready?",
+    description: "Six quick questions about your invoicing. Get your deadline and a short checklist in 2 minutes. No sign-up needed.",
+  },
+  whatsapp: "Hello, I did the e-invoicing readiness check on your website and I want help.",
+  headline: "Are you ready for UAE e-invoicing?",
+  intro: "Six quick questions. You get your deadline and a short checklist. No sign-up needed.",
+  progress: "Question {n} of {total}",
+  back: "Back",
+  restart: "Start again",
+  questions: {
+    vat: { q: "Is your company registered for VAT (do you have a TRN)?", options: { yes: "Yes", no: "No", notSure: "Not sure" } },
+    revenue: { q: "Is your yearly revenue above {threshold}?", options: { yes: "Yes", no: "No", notSure: "Not sure" } },
+    how: {
+      q: "How do you make invoices today?",
+      options: { hand: "By hand, or in Word or Excel", desktop: "Tally or similar software on a computer", online: "Online software" },
+    },
+    volume: {
+      q: "About how many tax invoices do you issue each month?",
+      options: { upTo100: "Up to 100", upTo500: "100 to 500", upTo1500: "500 to 1,500", more: "More than 1,500" },
+    },
+    asp: { q: "Have you appointed an Accredited Service Provider?", options: { yes: "Yes", no: "No", whatIsThat: "What is that?" } },
+    trn: { q: "Do your customer records include each customer's TRN?", options: { all: "All of them", some: "Some of them", none: "No" } },
+  },
+  result: {
+    title: "Your result",
+    status: { ready: "Ready", someWork: "Some work to do", startNow: "Start now" },
+    explain: {
+      ready: "You have the main pieces in place. Test a few invoices before the start date.",
+      someWork: "You are close. A few things need doing before the deadline.",
+      startNow: "There is real work to do. Start this month so you are not rushed.",
+    },
+    deadlineTitle: "Your deadline",
+    deadline: "Appoint your provider by {appointBy}. Send e-invoices from {issueFrom}.",
+    earlier: "Your revenue is above {threshold}, so your dates may be earlier. Check the Ministry of Finance timeline today.",
+    checklistTitle: "Your checklist",
+    checklist: {
+      vatNo: "Ask your accountant whether e-invoicing applies to your company.",
+      vatNotSure: "Find your TRN and confirm your VAT registration.",
+      revenueYes: "Check the Ministry of Finance timeline for businesses above {threshold}.",
+      revenueNotSure: "Confirm your yearly revenue, so you know which dates apply.",
+      howHand: "Move your invoicing into software that can connect to a provider.",
+      howDesktop: "Check that your current software can connect to an Accredited Service Provider.",
+      howOnline: "Ask your software company how it connects to an Accredited Service Provider.",
+      aspNo: "Appoint an Accredited Service Provider by {appointBy}.",
+      aspWhat: "Read what an Accredited Service Provider is, then appoint one by {appointBy}.",
+      trnSome: "Add the TRN to every VAT-registered customer's record.",
+      trnNone: "Collect each VAT-registered customer's TRN and add it to their record.",
+      test: "Send a few test invoices before {issueFrom}.",
+    },
+    guideLink: "Read the plain-words guide",
+    planTitle: "Suggested plan",
+    plan: "{tier}: {limit}. {price} a month after {months} months free.",
+    planContact: "{tier}: more than {limit} tax invoices a month. Talk to us for a price.",
+    planLink: "See pricing",
+    formTitle: "Send me this checklist on WhatsApp",
+    formIntro: "Leave your name and mobile. We send the checklist and can help with each step.",
+  },
+  disclaimer: "General information, not tax advice.",
+};
+
+export default readiness;
+export type ReadinessContent = typeof readiness;
